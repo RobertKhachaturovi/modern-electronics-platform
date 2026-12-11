@@ -1,0 +1,163 @@
+<div class="shop-page container">
+
+  <!-- Header -->
+  <div class="shop-header">
+    <div>
+      <h1>
+        @if (searchQuery()) { Search Results }
+        @else if (currentCategoryName) { {{ currentCategoryName }} }
+        @else { Shop All Products }
+      </h1>
+      <p>
+        @if (searchQuery()) { Results for "{{ searchQuery() }}" — }
+        {{ totalCount() }} product{{ totalCount() !== 1 ? 's' : '' }} found
+      </p>
+    </div>
+
+    <!-- Sort -->
+    <div class="shop-sort">
+      <label>Sort by:</label>
+      <select [ngModel]="sortBy()" (ngModelChange)="onSortChange($event)">
+        <option value="newest">Newest</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Top Rated</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="shop-layout">
+
+    <!-- Sidebar -->
+    <aside class="shop-sidebar">
+      <h3>Categories</h3>
+
+      <button
+        class="cat-pill"
+        [class.active]="selectedCategory() === null && !searchQuery()"
+        (click)="selectCategory(null)"
+      >
+        All Products
+        <span class="cat-pill__arrow">→</span>
+      </button>
+
+      @for (cat of categories(); track cat.id) {
+        <button
+          class="cat-pill"
+          [class.active]="selectedCategory() === cat.id"
+          (click)="selectCategory(cat.id)"
+        >
+          <img [src]="cat.imageUrl" [alt]="cat.name" class="cat-pill__img" />
+          <span class="cat-pill__name">{{ cat.name }}</span>
+          <span class="cat-pill__count">{{ cat.productCount }}</span>
+        </button>
+      }
+
+      @if (selectedCategory() !== null || searchQuery()) {
+        <button class="clear-btn" (click)="clearFilters()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          Clear filters
+        </button>
+      }
+    </aside>
+
+    <!-- Products -->
+    <div class="shop-main">
+
+      @if (loading()) {
+        <div class="shop-grid">
+          @for (s of [1,2,3,4,5,6]; track s) {
+            <div class="prod-card skeleton"></div>
+          }
+        </div>
+      }
+
+      @if (!loading() && products().length === 0) {
+        <div class="shop-empty">
+          <div class="shop-empty__icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <h2>No products found</h2>
+          <p>Try changing your filters or search query.</p>
+          <button class="shop-empty__btn" (click)="clearFilters()">Show All Products</button>
+        </div>
+      }
+
+      @if (!loading() && products().length > 0) {
+        <div class="shop-grid">
+          @for (p of products(); track p.id) {
+            <div class="prod-card">
+              <div class="prod-card__top">
+                <span class="prod-card__tag">{{ p.category.name }}</span>
+                <button
+                  class="prod-card__fav"
+                  [class.active]="p.isFavorite"
+                  (click)="toggleFavorite(p)"
+                  title="Favorite"
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" [attr.fill]="p.isFavorite ? '#ef4444' : 'none'" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+              </div>
+
+              <a [routerLink]="['/details', p.id]" class="prod-card__img">
+                <img [src]="p.imageUrl" [alt]="p.name" loading="lazy" />
+              </a>
+
+              <div class="prod-card__body">
+                <p class="prod-card__brand">{{ p.category.name }} · {{ p.brand }}</p>
+                <a [routerLink]="['/details', p.id]" class="prod-card__name">{{ p.name }}</a>
+
+                <div class="prod-card__stars">
+                  @for (filled of stars(p.rating); track $index) {
+                    <span class="star" [class.filled]="filled">★</span>
+                  }
+                  <span class="prod-card__rating-num">{{ p.rating.toFixed(1) }}</span>
+                </div>
+
+                <div class="prod-card__footer">
+                  <span class="prod-card__price">USD {{ p.price.toLocaleString() }}</span>
+                  <button class="prod-card__cart-btn" (click)="addToCart(p)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    Add
+                  </button>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+
+        <!-- Pagination -->
+        @if (totalPages() > 1) {
+          <div class="shop-pagination">
+            <button
+              class="page-btn"
+              [disabled]="currentPage() === 1"
+              (click)="changePage(currentPage() - 1)"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+
+            @for (p of pagesArray(); track p) {
+              <button
+                class="page-btn"
+                [class.active]="p === currentPage()"
+                (click)="changePage(p)"
+              >
+                {{ p }}
+              </button>
+            }
+
+            <button
+              class="page-btn"
+              [disabled]="currentPage() === totalPages()"
+              (click)="changePage(currentPage() + 1)"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        }
+      }
+    </div>
+  </div>
+
+</div>

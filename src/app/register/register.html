@@ -1,0 +1,157 @@
+<div class="login-page">
+  <div class="login-card">
+    <div class="login-card__panel">
+      <div class="login-card__panel-logo">
+        <div class="logo-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        STEP<strong>TECH</strong>
+      </div>
+
+      <div class="reg-steps">
+        <div class="reg-step" [class.active]="step === 1" [class.done]="step > 1">
+          <div class="reg-step__circle">
+            @if (step > 1) {
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            } @else { 1 }
+          </div>
+          <span>Create Account</span>
+        </div>
+        <div class="reg-step__line"></div>
+        <div class="reg-step" [class.active]="step === 2">
+          <div class="reg-step__circle">2</div>
+          <span>Verify Email</span>
+        </div>
+      </div>
+
+      <h2>Join StepTech today</h2>
+      <p>Create your account and start shopping the latest tech products.</p>
+
+      <ul class="login-card__features">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Free shipping over $100</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Exclusive member discounts</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Track your orders easily</li>
+      </ul>
+    </div>
+
+    <div class="login-card__form">
+
+      @if (step === 1) {
+        <h1>Create account</h1>
+        <p class="login-card__form-sub">Fill in your details to get started</p>
+
+        @if (errorMsg) {
+          <div class="login-card__error">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            {{ errorMsg }}
+          </div>
+        }
+
+        <form #regForm="ngForm" (ngSubmit)="register(regForm)" novalidate>
+          <div class="field-row">
+            <div class="field" [class.field--error]="firstRef.invalid && firstRef.touched">
+              <label>First Name</label>
+              <div class="field__input-wrap">
+                <input type="text" name="firstName" placeholder="John" [(ngModel)]="user.firstName" #firstRef="ngModel" required />
+              </div>
+              @if (firstRef.invalid && firstRef.touched) { <span class="field__msg">Required</span> }
+            </div>
+
+            <div class="field" [class.field--error]="lastRef.invalid && lastRef.touched">
+              <label>Last Name</label>
+              <div class="field__input-wrap">
+                <input type="text" name="lastName" placeholder="Doe" [(ngModel)]="user.lastName" #lastRef="ngModel" required />
+              </div>
+              @if (lastRef.invalid && lastRef.touched) { <span class="field__msg">Required</span> }
+            </div>
+          </div>
+
+          <div class="field" [class.field--error]="emailRef.invalid && emailRef.touched">
+            <label>Email address</label>
+            <div class="field__input-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <input type="email" name="email" placeholder="you@example.com" [(ngModel)]="user.email" #emailRef="ngModel" required email />
+            </div>
+            @if (emailRef.invalid && emailRef.touched) { <span class="field__msg">Valid email required</span> }
+          </div>
+
+          <div class="field" [class.field--error]="passRef.invalid && passRef.touched">
+            <label>Password</label>
+            <div class="field__input-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input [type]="showPassword ? 'text' : 'password'" name="password" placeholder="Min 8 chars, uppercase, digit, special" [(ngModel)]="user.password" #passRef="ngModel" required minlength="8" />
+              <button type="button" class="field__eye" (click)="showPassword = !showPassword" tabindex="-1">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  @if (showPassword) { <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>
+                  } @else { <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/> }
+                </svg>
+              </button>
+            </div>
+            @if (passRef.invalid && passRef.touched) { <span class="field__msg">Min 8 characters required</span> }
+          </div>
+
+          <div class="field" [class.field--error]="confirmRef.touched && !passwordsMatch">
+            <label>Confirm Password</label>
+            <div class="field__input-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input [type]="showConfirm ? 'text' : 'password'" name="confirmPassword" placeholder="Repeat your password" [(ngModel)]="user.confirmPassword" #confirmRef="ngModel" required />
+              <button type="button" class="field__eye" (click)="showConfirm = !showConfirm" tabindex="-1">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  @if (showConfirm) { <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>
+                  } @else { <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/> }
+                </svg>
+              </button>
+            </div>
+            @if (confirmRef.touched && !passwordsMatch) { <span class="field__msg">Passwords don't match</span> }
+          </div>
+
+          <button type="submit" class="login-card__submit" [disabled]="regForm.invalid || !passwordsMatch || loading">
+            @if (loading) { <span class="spinner"></span> Creating account... } @else { Create Account }
+          </button>
+        </form>
+
+        <p class="login-card__footer">
+          Already have an account? <a routerLink="/login">Sign In</a>
+        </p>
+      }
+
+      @if (step === 2) {
+        <div class="verify-step__icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="1.8">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </div>
+        <h1>Check your email</h1>
+        <p class="login-card__form-sub">
+          We sent a 6-digit verification code to<br>
+          <strong>{{ user.email }}</strong>
+        </p>
+
+        @if (errorMsg) {
+          <div class="login-card__error">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            {{ errorMsg }}
+          </div>
+        }
+
+        <div class="field">
+          <label>Verification Code</label>
+          <div class="field__input-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="text" placeholder="Enter 6-digit code" [(ngModel)]="verifyCode" name="verifyCode" maxlength="6" class="code-input" />
+          </div>
+        </div>
+
+        <button class="login-card__submit" (click)="verify()" [disabled]="verifyCode.length < 6 || loading">
+          @if (loading) { <span class="spinner"></span> Verifying... } @else { Verify & Sign In }
+        </button>
+
+        <p class="login-card__footer">
+          Didn't receive it? <button type="button" class="link-btn" (click)="resend()">Resend code</button>
+        </p>
+      }
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,88 @@
+<nav class="navbar">
+  <div class="navbar__inner">
+    <a routerLink="/home" class="navbar__logo">
+      <div class="navbar__logo-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <span>STEP<strong>TECH</strong></span>
+    </a>
+
+    <ul class="navbar__links" [class.open]="isMenuOpen">
+      <li><a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Home</a></li>
+      <li><a routerLink="/shop" routerLinkActive="active">Shop</a></li>
+      <li><a routerLink="/shop">Categories <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a></li>
+    </ul>
+
+    <div class="navbar__search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="Search products..." [(ngModel)]="searchQuery" (keydown)="onSearch($event)" />
+    </div>
+
+    <div class="navbar__actions">
+      <a routerLink="/favorites" class="navbar__icon-btn" title="Favorites">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </a>
+      <a routerLink="/cart" class="navbar__icon-btn" title="Cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      </a>
+
+      @if (isLoggedIn) {
+        <div class="user-menu">
+          <button class="user-menu__btn" (click)="toggleUserMenu($event)">
+            <div class="user-menu__avatar">
+              @if (user(); as u) {
+                @if (u.details.pictureUrl) {
+                  <img [src]="u.details.pictureUrl" [alt]="u.firstName" />
+                } @else {
+                  <span>{{ initials }}</span>
+                }
+              } @else {
+                <span>{{ initials }}</span>
+              }
+            </div>
+            @if (user()) {
+              <span class="user-menu__name">{{ user()!.firstName }}</span>
+            }
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" [class.flip]="isUserMenuOpen()">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+
+          @if (isUserMenuOpen()) {
+            <div class="user-dropdown" (click)="$event.stopPropagation()">
+              @if (user()) {
+                <div class="user-dropdown__header">
+                  <strong>{{ user()!.firstName }} {{ user()!.lastName }}</strong>
+                  <span>{{ user()!.email }}</span>
+                </div>
+              }
+              <a routerLink="/profile" (click)="isUserMenuOpen.set(false)" class="user-dropdown__item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                My Profile
+              </a>
+              <a routerLink="/cart" (click)="isUserMenuOpen.set(false)" class="user-dropdown__item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                My Cart
+              </a>
+              <a routerLink="/favorites" (click)="isUserMenuOpen.set(false)" class="user-dropdown__item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                My Favorites
+              </a>
+              <div class="user-dropdown__divider"></div>
+              <button (click)="logout()" class="user-dropdown__item user-dropdown__item--danger">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                Logout
+              </button>
+            </div>
+          }
+        </div>
+      } @else {
+        <a routerLink="/login" class="navbar__signin">Sign In</a>
+      }
+    </div>
+
+    <button class="navbar__hamburger" (click)="toggleMenu()" [class.open]="isMenuOpen">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>

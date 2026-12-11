@@ -1,0 +1,72 @@
+<div class="fav-page container">
+
+  <div class="fav-page__header">
+    <div>
+      <h1>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="#ef4444" stroke="#ef4444" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        My Favorites
+      </h1>
+      <p>{{ items().length }} saved item{{ items().length !== 1 ? 's' : '' }}</p>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  @if (loading()) {
+    <div class="fav-grid">
+      @for (s of [1,2,3,4]; track s) {
+        <div class="fav-card skeleton"></div>
+      }
+    </div>
+  }
+
+  <!-- Empty -->
+  @if (!loading() && items().length === 0) {
+    <div class="fav-empty">
+      <div class="fav-empty__icon">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </div>
+      <h2>No favorites yet</h2>
+      <p>Tap the heart icon on any product to save it here for later.</p>
+      <a routerLink="/home" class="fav-empty__btn">Browse Products</a>
+    </div>
+  }
+
+  <!-- Grid -->
+  @if (!loading() && items().length > 0) {
+    <div class="fav-grid">
+      @for (p of items(); track p.id) {
+        <div class="fav-card" [class.updating]="updating() === p.id">
+
+          <button class="fav-card__heart" (click)="remove(p)" title="Remove from favorites">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#ef4444" stroke="#ef4444" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+
+          <a [routerLink]="['/details', p.id]" class="fav-card__img">
+            <img [src]="p.imageUrl" [alt]="p.name" loading="lazy" />
+          </a>
+
+          <div class="fav-card__body">
+            <span class="fav-card__cat">{{ p.category.name }}</span>
+            <a [routerLink]="['/details', p.id]" class="fav-card__name">{{ p.name }}</a>
+            <p class="fav-card__brand">{{ p.brand }}</p>
+
+            <div class="fav-card__stars">
+              @for (filled of stars(p.rating); track $index) {
+                <span class="star" [class.filled]="filled">★</span>
+              }
+            </div>
+
+            <div class="fav-card__footer">
+              <span class="fav-card__price">USD {{ p.price.toLocaleString() }}</span>
+              <button class="fav-card__cart" (click)="addToCart(p)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+</div>

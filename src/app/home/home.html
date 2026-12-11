@@ -1,0 +1,272 @@
+<!-- ═══════════════════════════════════════════
+  HERO
+══════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero__inner container">
+    <div class="hero__content">
+      <span class="hero__badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        New Arrivals
+      </span>
+      <h1 class="hero__title">
+        Discover the Future<br>
+        of <span class="hero__title-accent">Technology</span>
+      </h1>
+      <p class="hero__subtitle">
+        Shop the latest smartphones, laptops, and cutting-edge electronics from top brands. Free shipping on orders over $100.
+      </p>
+      <div class="hero__cta">
+        <a routerLink="/shop" class="btn btn--primary">
+          Shop Now
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a routerLink="/shop" class="btn btn--ghost">View New Arrivals</a>
+      </div>
+    </div>
+
+    <div class="hero__visual">
+      <!-- floating category pills -->
+      <div class="hero__pill hero__pill--1">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        Smartphones
+      </div>
+      <div class="hero__pill hero__pill--2">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        Laptops
+      </div>
+      <div class="hero__pill hero__pill--3">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        Audio
+      </div>
+
+      <div class="hero__image-wrap">
+        <img
+          src="https://elements-resized.envatousercontent.com/envato-dam-assets-production/EVA/TRX/36/12/cf/55/b4/v1_E10/E10656CK.JPG?w=1600&cf_fit=scale-down&q=85&format=auto&s=ca21eca4b3f6e1177deaf63cd96ef626a52a9ad53c6da3a01f51a9de9decca9a"
+          alt="Headphones"
+          class="hero__image"
+        />
+        <div class="hero__glow"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+  CATEGORIES
+══════════════════════════════════════════════ -->
+<section class="categories">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header__left">
+        <h2>Shop by Category</h2>
+        <p>Browse our wide selection of tech categories</p>
+      </div>
+      <a routerLink="/shop" class="section-header__link">
+        View All
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    @if (loadingCategories()) {
+      <div class="categories__grid">
+        @for (s of [1,2,3,4]; track s) {
+          <div class="category-card skeleton"></div>
+        }
+      </div>
+    } @else {
+      <div class="categories__grid">
+        @for (cat of categories(); track cat.id) {
+          <a class="category-card" routerLink="/shop" [queryParams]="{category: cat.id}">
+            <div class="category-card__img">
+              <img [src]="cat.imageUrl" [alt]="cat.name" loading="lazy" />
+            </div>
+            <div class="category-card__body">
+              <div>
+                <h3 class="category-card__name">{{ cat.name }}</h3>
+                <p class="category-card__count">{{ cat.productCount }} products</p>
+              </div>
+              <span class="category-card__arrow">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </span>
+            </div>
+          </a>
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+  FEATURED PRODUCTS
+══════════════════════════════════════════════ -->
+<section class="products">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header__left">
+        <h2>Featured Products</h2>
+        <p>Handpicked tech essentials just for you</p>
+      </div>
+      <a routerLink="/shop" class="section-header__link">
+        View All
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    @if (loadingProducts()) {
+      <div class="products__grid">
+        @for (s of [1,2,3,4]; track s) {
+          <div class="product-card skeleton" style="height:340px"></div>
+        }
+      </div>
+    } @else {
+      <div class="products__grid">
+        @for (p of featuredProducts(); track p.id) {
+          <div class="product-card">
+            <div class="product-card__top">
+              <span class="product-card__tag">{{ p.category.name }}</span>
+              <button class="product-card__fav" [class.active]="p.isFavorite" (click)="toggleFavorite(p)" title="Favorite">
+                <svg width="15" height="15" viewBox="0 0 24 24" [attr.fill]="p.isFavorite ? '#ef4444' : 'none'" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+            </div>
+
+            <a [routerLink]="['/details', p.id]" class="product-card__img">
+              <img [src]="p.imageUrl" [alt]="p.name" loading="lazy" />
+            </a>
+
+            <div class="product-card__body">
+              <p class="product-card__brand">{{ p.category.name }} · {{ p.brand }}</p>
+              <a [routerLink]="['/details', p.id]" class="product-card__name">{{ p.name }}</a>
+
+              <div class="product-card__stars">
+                @for (filled of starsArray(p.rating); track $index) {
+                  <span class="star" [class.filled]="filled">★</span>
+                }
+                <span class="product-card__rating-num">{{ p.rating.toFixed(1) }}</span>
+              </div>
+
+              <div class="product-card__footer">
+                <span class="product-card__price">USD {{ p.price.toLocaleString() }}</span>
+                <button class="product-card__cart-btn" (click)="addToCart(p)">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+  PROMO BANNER
+══════════════════════════════════════════════ -->
+<section class="promo container">
+  <div class="promo__card">
+    <div class="promo__circles">
+      <div class="promo__circle promo__circle--1"></div>
+      <div class="promo__circle promo__circle--2"></div>
+    </div>
+    <div class="promo__content">
+      <span class="promo__badge">Limited Time Offer</span>
+      <h2 class="promo__title">Get 20% Off on All Accessories</h2>
+      <p class="promo__sub">Use code <strong>TECH20</strong> at checkout. Valid until end of month.</p>
+      <a routerLink="/shop" class="promo__btn">Shop Accessories</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+  NEW ARRIVALS
+══════════════════════════════════════════════ -->
+<section class="products products--arrivals">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header__left">
+        <span class="arrivals-label">Just In</span>
+        <h2>New Arrivals</h2>
+        <p>The latest additions to our collection</p>
+      </div>
+      <a routerLink="/shop" class="section-header__link">
+        View All
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="products__grid">
+      @for (p of newArrivals(); track p.id) {
+        <div class="product-card">
+          <div class="product-card__top">
+            <span class="product-card__new-badge">NEW</span>
+            <button class="product-card__fav" [class.active]="p.isFavorite" (click)="toggleFavorite(p)" title="Favorite">
+              <svg width="15" height="15" viewBox="0 0 24 24" [attr.fill]="p.isFavorite ? '#ef4444' : 'none'" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+          </div>
+
+          <a [routerLink]="['/details', p.id]" class="product-card__img">
+            <img [src]="p.imageUrl" [alt]="p.name" loading="lazy" />
+          </a>
+
+          <div class="product-card__body">
+            <p class="product-card__brand">{{ p.category.name }} · {{ p.brand }}</p>
+            <a [routerLink]="['/details', p.id]" class="product-card__name">{{ p.name }}</a>
+
+            <div class="product-card__stars">
+              @for (filled of starsArray(p.rating); track $index) {
+                <span class="star" [class.filled]="filled">★</span>
+              }
+              <span class="product-card__rating-num">{{ p.rating.toFixed(1) }}</span>
+            </div>
+
+            <div class="product-card__footer">
+              <span class="product-card__price">USD {{ p.price.toLocaleString() }}</span>
+              <button class="product-card__cart-btn" (click)="addToCart(p)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+  TRUST BADGES
+══════════════════════════════════════════════ -->
+<section class="trust">
+  <div class="container">
+    <div class="trust__grid">
+      <div class="trust__item">
+        <div class="trust__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 5v3h-7V8zM5 17a2 2 0 1 0 4 0 2 2 0 0 0-4 0zM16 17a2 2 0 1 0 4 0 2 2 0 0 0-4 0z"/></svg>
+        </div>
+        <h4>Free Shipping</h4>
+        <p>On orders over $100</p>
+      </div>
+      <div class="trust__item">
+        <div class="trust__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h4>Secure Payment</h4>
+        <p>100% secure transactions</p>
+      </div>
+      <div class="trust__item">
+        <div class="trust__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>
+        </div>
+        <h4>Easy Returns</h4>
+        <p>30-day return policy</p>
+      </div>
+      <div class="trust__item">
+        <div class="trust__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h4>24/7 Support</h4>
+        <p>Dedicated customer care</p>
+      </div>
+    </div>
+  </div>
+</section>

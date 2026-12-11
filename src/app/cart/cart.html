@@ -1,0 +1,127 @@
+<div class="cart-page container">
+
+  <div class="cart-page__header">
+    <h1>Shopping Cart</h1>
+    <p>{{ items().length }} item{{ items().length !== 1 ? 's' : '' }} in your cart</p>
+  </div>
+
+  <!-- Loading -->
+  @if (loading()) {
+    <div class="cart-loading">
+      @for (s of [1,2,3]; track s) {
+        <div class="cart-item skeleton"></div>
+      }
+    </div>
+  }
+
+  <!-- Empty -->
+  @if (!loading() && items().length === 0) {
+    <div class="cart-empty">
+      <div class="cart-empty__icon">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="1.5">
+          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+      </div>
+      <h2>Your cart is empty</h2>
+      <p>Looks like you haven't added anything yet. Let's fix that!</p>
+      <a routerLink="/home" class="cart-empty__btn">Continue Shopping</a>
+    </div>
+  }
+
+  <!-- Cart with items -->
+  @if (!loading() && items().length > 0) {
+    <div class="cart-layout">
+
+      <!-- Items list -->
+      <div class="cart-items">
+        @for (item of items(); track item.id) {
+          <div class="cart-item" [class.updating]="updating() === item.id">
+
+            <a [routerLink]="['/details', item.product.id]" class="cart-item__img">
+              <img [src]="item.product.imageUrl" [alt]="item.product.name" />
+            </a>
+
+            <div class="cart-item__info">
+              <span class="cart-item__cat">{{ item.product.category.name }}</span>
+              <a [routerLink]="['/details', item.product.id]" class="cart-item__name">
+                {{ item.product.name }}
+              </a>
+              <p class="cart-item__brand">{{ item.product.brand }} · {{ item.product.model }}</p>
+              <p class="cart-item__price">USD {{ item.price.toLocaleString() }}</p>
+            </div>
+
+            <div class="cart-item__actions">
+              <div class="qty-control">
+                <button (click)="changeQuantity(item, -1)" [disabled]="item.quantity <= 1 || updating() === item.id">−</button>
+                <span>{{ item.quantity }}</span>
+                <button (click)="changeQuantity(item, 1)" [disabled]="updating() === item.id">+</button>
+              </div>
+              <p class="cart-item__total">USD {{ item.totalPrice.toLocaleString() }}</p>
+              <button class="cart-item__remove" (click)="removeItem(item)" title="Remove">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="3 6 5 6 21 6"/>
+                  <path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Summary -->
+      <aside class="cart-summary">
+        <h3>Order Summary</h3>
+
+        <div class="cart-summary__row">
+          <span>Subtotal</span>
+          <span>USD {{ subtotal().toLocaleString() }}</span>
+        </div>
+
+        <div class="cart-summary__row">
+          <span>Shipping</span>
+          <span [class.free]="shipping() === 0">
+            {{ shipping() === 0 ? 'FREE' : 'USD ' + shipping() }}
+          </span>
+        </div>
+
+        @if (shipping() > 0) {
+          <div class="cart-summary__hint">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            Add USD {{ (100 - subtotal()).toLocaleString() }} more for free shipping
+          </div>
+        }
+
+        <div class="cart-summary__divider"></div>
+
+        <div class="cart-summary__row cart-summary__row--total">
+          <span>Total</span>
+          <span>USD {{ total().toLocaleString() }}</span>
+        </div>
+
+        <button class="cart-summary__checkout">
+          Proceed to Checkout
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+
+        <a routerLink="/home" class="cart-summary__continue">← Continue Shopping</a>
+
+        <div class="cart-summary__trust">
+          <span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Secure checkout
+          </span>
+          <span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>
+            30-day returns
+          </span>
+        </div>
+      </aside>
+
+    </div>
+  }
+</div>

@@ -1,0 +1,350 @@
+// Reuses login.scss styles via shared class names + a few register-specific bits
+.login-page {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f9fafb;
+  padding: 40px 24px;
+}
+
+.login-card {
+  display: flex;
+  max-width: 920px;
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+
+  &__panel {
+    background: #0f0f0f;
+    width: 340px;
+    flex-shrink: 0;
+    padding: 44px 36px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 80% 20%, rgba(34,197,94,0.22), transparent 60%);
+    }
+
+    &-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Syne', sans-serif;
+      font-size: 16px;
+      color: #ccc;
+      margin-bottom: 32px;
+      position: relative;
+      z-index: 1;
+
+      strong { color: #22c55e; font-weight: 800; }
+
+      .logo-icon {
+        width: 32px; height: 32px;
+        background: #22c55e;
+        border-radius: 8px;
+        display: flex; align-items: center; justify-content: center;
+      }
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 800;
+      color: white;
+      line-height: 1.3;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    p {
+      font-size: 13.5px;
+      color: #888;
+      line-height: 1.7;
+      margin-bottom: 28px;
+      position: relative;
+      z-index: 1;
+    }
+  }
+
+  &__features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+    margin-top: auto;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #888;
+      svg { color: #22c55e; stroke: #22c55e; flex-shrink: 0; }
+    }
+  }
+
+  &__form {
+    flex: 1;
+    background: white;
+    padding: 40px 38px;
+
+    h1 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #111;
+      margin-bottom: 6px;
+    }
+
+    &-sub {
+      font-size: 14px;
+      color: #9ca3af;
+      margin-bottom: 22px;
+      line-height: 1.6;
+      strong { color: #111; }
+    }
+  }
+
+  &__error {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fee2e2;
+    border: 1px solid #fca5a5;
+    color: #dc2626;
+    font-size: 13px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    svg { flex-shrink: 0; stroke: #dc2626; }
+  }
+
+  &__submit {
+    width: 100%;
+    padding: 13px;
+    background: #22c55e;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 6px;
+
+    &:hover:not(:disabled) {
+      background: #16a34a;
+      transform: translateY(-1px);
+    }
+    &:disabled { opacity: 0.55; cursor: not-allowed; }
+  }
+
+  &__footer {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 13px;
+    color: #9ca3af;
+
+    a {
+      color: #22c55e;
+      font-weight: 600;
+      text-decoration: none;
+      &:hover { text-decoration: underline; }
+    }
+  }
+}
+
+// Step indicator
+.reg-steps {
+  display: flex;
+  align-items: center;
+  margin-bottom: 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.reg-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  &__circle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #1e1e1e;
+    border: 2px solid #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #555;
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+
+  span {
+    font-size: 12px;
+    color: #555;
+    white-space: nowrap;
+    transition: color 0.3s;
+  }
+
+  &.active {
+    .reg-step__circle { background: #22c55e; border-color: #22c55e; color: white; }
+    span { color: #22c55e; font-weight: 600; }
+  }
+
+  &.done {
+    .reg-step__circle { background: #22c55e; border-color: #22c55e; color: white; }
+    span { color: #aaa; }
+  }
+
+  &__line {
+    flex: 1;
+    height: 2px;
+    background: #222;
+    margin: 0 8px;
+    min-width: 24px;
+  }
+}
+
+// Field row for first/last name side by side
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+// Verify step
+.verify-step__icon {
+  width: 64px;
+  height: 64px;
+  background: #dcfce7;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.code-input {
+  letter-spacing: 6px !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  text-align: center;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: #22c55e;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 0;
+  &:hover { text-decoration: underline; }
+}
+
+// Form fields (same as login)
+.field {
+  margin-bottom: 16px;
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 6px;
+  }
+
+  &__input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 0 14px;
+    height: 44px;
+    background: #fafafa;
+    color: #9ca3af;
+    transition: border-color 0.2s;
+
+    &:focus-within {
+      border-color: #22c55e;
+      background: #fff;
+    }
+
+    svg { flex-shrink: 0; }
+
+    input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: none;
+      font-size: 14px;
+      color: #111;
+      font-family: inherit;
+      min-width: 0;
+      &::placeholder { color: #c4c4c4; }
+    }
+  }
+
+  &--error &__input-wrap { border-color: #ef4444; background: #fff5f5; }
+
+  &__msg {
+    display: block;
+    font-size: 12px;
+    color: #ef4444;
+    margin-top: 4px;
+  }
+
+  &__eye {
+    background: none;
+    border: none;
+    color: #9ca3af;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    cursor: pointer;
+    flex-shrink: 0;
+    &:hover { color: #374151; }
+  }
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 700px) {
+  .login-card {
+    flex-direction: column;
+    &__panel { width: 100%; padding: 28px 24px; }
+    &__form { padding: 28px 24px; }
+  }
+  .field-row { grid-template-columns: 1fr; }
+}
